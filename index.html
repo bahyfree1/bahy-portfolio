@@ -38,11 +38,13 @@ dialog:focus,dialog:focus-visible{outline:none}
 .tc-line{font-family:Manrope,sans-serif;font-size:clamp(19px,2.1vw,33px);line-height:1.06;letter-spacing:-.045em}
 .tc-line i{font-family:Georgia,'Times New Roman',serif;font-style:italic}
 .tc-foot{font-size:8px;letter-spacing:1.2px;opacity:.72}
-.gd-heading{display:block;width:100%;max-width:420px;height:auto;margin-top:16px}
+.gd-heading{display:block;width:100%;max-width:420px;height:auto;margin-top:16px;mix-blend-mode:multiply}
 .mag-flow{display:flex;flex-wrap:wrap;gap:26px 25px;margin-top:8px}
 .mag{flex:0 0 calc((100% - 25px)/2);max-width:calc((100% - 25px)/2);margin:0}
 .mag.wide{flex:0 0 100%;max-width:100%}
+.mag-media{display:flex;justify-content:center}
 .mag-media img{width:100%;height:auto;display:block;object-fit:contain}
+.mag.wide .mag-media img{width:auto;max-width:100%;max-height:70vh}
 .mag figcaption{font-size:10px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin-top:11px}
 @media(max-width:640px){.mag{flex:0 0 100%;max-width:100%}.mag figcaption{font-size:9px}}
 .serif-roman{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-style:normal;letter-spacing:-.065em}

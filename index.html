@@ -13,9 +13,13 @@
 /* --- real media in the template's frames ---------------------------------- */
 .project-image img,.project-image video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.2,.6,.2,1)}
 .project:hover .project-image>img,.project:hover .project-image>video{transform:scale(1.04)}
-.hero-art video,.hero-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.hero-art .art-caption,.hero-art .art-bottom,.hero-art .art-open{color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.45)}
-.hero-art .art-star{color:#ffd9c9;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.hero-art .art-frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:82%;aspect-ratio:9/16;overflow:hidden;box-shadow:0 30px 70px rgba(60,10,0,.35);z-index:1}
+.hero-art .art-frame.one{left:38%}
+.hero-art .art-frame.two{left:62%;height:70%;opacity:.92}
+.hero-art .art-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.hero-art .art-caption,.hero-art .art-bottom,.hero-art .art-open{position:relative;z-index:2}
+.project-image.contain{background:#111110}
+.project-image.contain img,.project-image.contain video{object-fit:contain}
 .project-image .project-arrow{color:#fff;background:rgba(34,35,31,.55);backdrop-filter:blur(4px);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:18px}
 .case-visual{color:#4a1f10}
 @media(max-width:640px){.project-image .project-arrow{width:36px;height:36px;font-size:15px}}
@@ -29,22 +33,24 @@
       <h1 id="headline">Brands, films<br>and <span class="serif">motion.</span><span class="asterisk" aria-hidden="true">✳</span></h1>
       <div class="hero-bottom"><p>Identity, print and screen —<br>seventeen years of making things move.</p><a class="round-link" href="#work"><span>Explore the work</span><span class="circle">↘</span></a><span class="hero-note">Independent since 2009.<br>Studio: LUOVA, Cairo.</span></div>
       <a class="hero-art" href="#case-study" aria-label="See the Sanosan product film">
-        <video autoplay muted loop playsinline preload="metadata" poster="/bahy-portfolio/assets/video/sanosan-wide-poster.jpg"><source src="/bahy-portfolio/assets/video/sanosan-wide.mp4" type="video/mp4"></video>
+        <div class="art-grid"></div>
+        <div class="art-frame one"><video muted loop autoplay playsinline preload="metadata" poster="/bahy-portfolio/assets/video/sanosan-commercial-poster.jpg"><source src="/bahy-portfolio/assets/video/sanosan-commercial.mp4" type="video/mp4"></video></div>
+        <div class="art-frame two"><video muted loop autoplay playsinline preload="metadata" poster="/bahy-portfolio/assets/video/yoodles-shrimp-poster.jpg"><source src="/bahy-portfolio/assets/video/yoodles-shrimp.mp4" type="video/mp4"></video></div>
         <div class="art-caption">ONE STILL.<br>THEN IT MOVES.</div>
         <span class="art-star" aria-hidden="true">✳</span>
-        <span class="art-bottom">SANOSAN — A PRODUCT FILM, MADE WITH AI</span>
+        <span class="art-bottom">SANOSAN + YOODLES — PRODUCT FILMS, MADE WITH AI</span>
         <span class="art-open">Concept / Stills / Image-to-video <b>↗</b></span>
       </a>
       <div class="image-foot"><span>01 / 06 — SANOSAN, FROM STILL TO FILM</span><span>SELECTED WORK · 2026</span></div>
     </section>
     <section class="work section" id="work"><div class="section-heading"><div><span class="eyebrow">01 / A FEW GOOD THINGS</span><h2>Selected <span class="serif">work.</span></h2></div><p>Six pieces. Different clients.<br>One standard.</p></div><div class="filters" aria-label="Filter projects"><button class="active" data-filter="all" aria-pressed="true">All work <sup>06</sup></button><button data-filter="identity" aria-pressed="false">Identity</button><button data-filter="print" aria-pressed="false">Print</button><button data-filter="video" aria-pressed="false">Video</button><button data-filter="animation" aria-pressed="false">Animation</button><button data-filter="ai" aria-pressed="false">AI films</button></div>
     <div class="projects">
-      <button class="project" data-category="video ai" data-project="yoodles"><div class="project-image"><video muted loop autoplay playsinline preload="metadata" poster="/bahy-portfolio/assets/video/yoodles-swirl-poster.jpg"><source src="/bahy-portfolio/assets/video/yoodles-swirl.mp4" type="video/mp4"></video><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Yoodles</h3><span>AI product film · Direction &amp; edit</span></div></button>
-      <button class="project" data-category="video ai" data-project="sanosan"><div class="project-image"><video muted loop autoplay playsinline preload="metadata" poster="/bahy-portfolio/assets/video/sanosan-commercial-poster.jpg"><source src="/bahy-portfolio/assets/video/sanosan-commercial.mp4" type="video/mp4"></video><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Sanosan</h3><span>AI commercial · Still to motion</span></div></button>
+      <button class="project" data-category="video ai" data-project="yoodles"><div class="project-image contain"><video muted loop autoplay playsinline preload="metadata" poster="/bahy-portfolio/assets/video/yoodles-swirl-poster.jpg"><source src="/bahy-portfolio/assets/video/yoodles-swirl.mp4" type="video/mp4"></video><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Yoodles</h3><span>AI product film · Direction &amp; edit</span></div></button>
+      <button class="project" data-category="video ai" data-project="sanosan"><div class="project-image contain"><video muted loop autoplay playsinline preload="metadata" poster="/bahy-portfolio/assets/video/sanosan-commercial-poster.jpg"><source src="/bahy-portfolio/assets/video/sanosan-commercial.mp4" type="video/mp4"></video><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Sanosan</h3><span>AI commercial · Still to motion</span></div></button>
       <button class="project" data-category="identity print" data-project="fashion"><div class="project-image"><img src="/bahy-portfolio/assets/img/w5.webp" alt="Fashion Awards identity — poster and trophy" loading="lazy"><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Fashion Awards</h3><span>Event identity · Poster · Print</span></div></button>
       <button class="project" data-category="identity print" data-project="lash"><div class="project-image"><img src="/bahy-portfolio/assets/img/w4.webp" alt="Lash studio packaging — six product lines" loading="lazy"><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Lash Studio</h3><span>Packaging system · Six lines</span></div></button>
       <button class="project" data-category="print" data-project="magazine"><div class="project-image"><img src="/bahy-portfolio/assets/img/w6.webp" alt="Full-page magazine ads — Piaget, Gucci, Chanel" loading="lazy"><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Magazine Ads</h3><span>Art direction · Full pages</span></div></button>
-      <button class="project" data-category="animation" data-project="animation"><div class="project-image"><img src="/bahy-portfolio/assets/img/anim.webp" alt="2D animation stills for the El-Moasser educational series" loading="lazy"><span class="project-arrow">↗</span></div><div class="project-meta"><h3>El-Moasser</h3><span>2D animation · Adobe Animate</span></div></button>
+      <button class="project" data-category="animation" data-project="animation"><div class="project-image contain"><img src="/bahy-portfolio/assets/img/anim.webp" alt="2D animation stills for the El-Moasser educational series" loading="lazy"><span class="project-arrow">↗</span></div><div class="project-meta"><h3>El-Moasser</h3><span>2D animation · Adobe Animate</span></div></button>
     </div></section>
     <section class="studio section" id="studio"><span class="eyebrow">02 / THE WAY I WORK</span><div><h2>One pair of hands.<br>Seventeen <span class="serif">years.</span></h2><p>I started in magazines, art-directed at Flair, ran the studio at LUOVA and led the animation team at El-Moasser. For the last two years I have been making films, sites and tools with AI — I set the brief and judge the result, the execution is AI.</p><a class="text-link" href="#services">See what that covers <span>↗</span></a></div><span class="studio-flower" aria-hidden="true">✳</span></section>
     <section class="services section" id="services"><div class="section-heading"><div><span class="eyebrow">03 / WHAT I BRING</span><h2>From first thought.<br>To final <span class="serif">form.</span></h2></div><p>Six things I do myself.<br>One of them is new.</p></div><div class="service-list">

@@ -20,11 +20,13 @@
 .project-image.film .card-film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s ease}
 .project-image.film.is-playing .card-film{opacity:1}
 .project-image.film .project-arrow{top:18px;right:18px;bottom:auto}
-.hero-art .art-bottom{position:absolute;bottom:30px;left:35px;top:auto;max-width:270px;line-height:1.45}
-.hero-art .art-open{position:absolute;bottom:25px;right:30px;top:auto}
+.hero-art .art-bottom{position:absolute;bottom:0;left:26px;top:auto;max-width:none;line-height:1.45}
+.hero-art .art-open{position:absolute;bottom:0;right:26px;top:auto}
 .hero-art .art-caption{position:absolute;top:40px;left:40px}
 .hero-art{height:780px}
-.hero-art .art-frames{position:absolute;top:0;bottom:0;left:0;right:0;display:flex;align-items:stretch;justify-content:center;gap:16px;z-index:1}
+.hero-art .art-frames{position:absolute;top:0;bottom:66px;left:0;right:0;display:flex;align-items:stretch;justify-content:center;gap:16px;z-index:1}
+.hero-art .art-bottom{bottom:0;left:26px;height:66px;display:flex;align-items:center;max-width:none;width:auto}
+.hero-art .art-open{bottom:0;right:26px;height:66px;display:flex;align-items:center}
 .hero-art .art-frames .art-frame{position:static;height:100%;width:auto;aspect-ratio:9/16;overflow:hidden;background:#f9542b}
 .hero-art .art-frame video{width:100%;height:100%;object-fit:contain;display:block}
 dialog:focus,dialog:focus-visible{outline:none}
@@ -50,9 +52,12 @@ dialog:focus,dialog:focus-visible{outline:none}
 .brand-media{aspect-ratio:3/2;background:#ece7dc;padding:15px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .brand-media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 .brand figcaption{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:11px}
-@media(max-width:1000px){.hero-art{height:620px}}
-@media(max-width:640px){.hero-art{height:424px}
-.art-caption{top:18px}
+@media(min-width:1600px){.hero-art{height:900px}}
+@media(max-width:1000px){.hero-art{height:620px}.hero-art .art-frames{bottom:60px}.hero-art .art-bottom{height:60px;left:18px}.hero-art .art-open{height:60px;right:18px}}
+@media(max-width:640px){.hero-art{height:400px}
+.hero-art .art-caption{top:16px}
+.hero-art .art-bottom{height:54px;left:14px;max-width:160px}
+.hero-art .art-open{height:54px;right:14px}
 .project-image .project-arrow{width:36px;height:36px;font-size:15px}
 .projects{columns:1}
 .brand-grid{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:14px;margin:34px -5% 0;padding:0 5% 6px;scrollbar-width:none}
@@ -60,7 +65,7 @@ dialog:focus,dialog:focus-visible{outline:none}
 .brand{flex:0 0 76vw;max-width:76vw;scroll-snap-align:start}
 .brand-media{padding:10px}
 .brand figcaption{font-size:9px;letter-spacing:.7px;margin-top:9px}
-.hero-art .art-frames{top:62px;bottom:66px;gap:12px}
+.hero-art .art-frames{top:46px;bottom:54px;gap:12px}
 .hero-art .art-frames .art-frame{aspect-ratio:9/16}}
 </style>
 </head>

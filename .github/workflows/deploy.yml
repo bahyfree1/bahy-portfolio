@@ -16,7 +16,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unpack site
-        run: mkdir -p site && unzip -q bahy-portfolio-site.zip -d site
+        run: |
+          mkdir -p site
+          unzip -q bahy-portfolio-site.zip -d site
+          if [ -f assets/style.css ]; then cp assets/style.css site/assets/style.css; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

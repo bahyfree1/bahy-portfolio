@@ -17,8 +17,9 @@
 .project-image img{width:100%;height:auto;object-fit:contain;display:block;transition:transform .55s cubic-bezier(.2,.6,.2,1)}
 .project:hover .project-image>img{transform:scale(1.04)}
 .project-image.film .card-still{position:relative;width:100%;height:auto;object-fit:contain}
-.project-image.film .card-film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s ease}
-.project-image.film.is-playing .card-film{opacity:1}
+.project-image.film{background:#22231f}
+.project-image.film .card-film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1}
+
 .project-image.film .project-arrow{top:18px;right:18px;bottom:auto}
 .hero-art .art-bottom{position:absolute;bottom:0;left:26px;top:auto;max-width:none;line-height:1.45}
 .hero-art .art-open{position:absolute;bottom:0;right:26px;top:auto}
@@ -82,7 +83,7 @@ dialog:focus,dialog:focus-visible{outline:none}
         <div class="art-grid"></div>
         <div class="art-frames">
           <div class="art-frame"><video muted loop autoplay playsinline preload="metadata" poster="/bahy-portfolio/assets/video/sanosan-commercial-poster.jpg"><source src="/bahy-portfolio/assets/video/sanosan-commercial.mp4" type="video/mp4"></video></div>
-          <div class="art-frame"><video muted loop autoplay playsinline preload="metadata" poster="/bahy-portfolio/assets/video/yoodles-shrimp-poster.jpg"><source src="/bahy-portfolio/assets/video/yoodles-shrimp.mp4" type="video/mp4"></video></div>
+          <div class="art-frame"><video muted loop autoplay playsinline preload="metadata" poster="/bahy-portfolio/assets/video/yoodles-edit-poster.jpg"><source src="/bahy-portfolio/assets/video/yoodles.mp4" type="video/mp4"></video></div>
         </div>
         <div class="art-caption">ONE STILL.<br>THEN IT MOVES.</div>
         
@@ -93,8 +94,8 @@ dialog:focus,dialog:focus-visible{outline:none}
     </section>
     <section class="work section" id="work"><div class="section-heading"><div><span class="eyebrow">01 / A FEW GOOD THINGS</span><h2>Selected <span class="serif">work.</span></h2></div><p>Six pieces. Different clients.<br>One standard.</p></div><div class="filters" aria-label="Filter projects"><button class="active" data-filter="all" aria-pressed="true">All work <sup>06</sup></button><button data-filter="identity" aria-pressed="false">Identity</button><button data-filter="print" aria-pressed="false">Print</button><button data-filter="video" aria-pressed="false">Video</button><button data-filter="animation" aria-pressed="false">Animation</button><button data-filter="ai" aria-pressed="false">AI films</button></div>
     <div class="projects">
-      <button class="project" data-category="video ai" data-project="yoodles"><div class="project-image film"><img class="card-still" src="/bahy-portfolio/assets/img/card-yoodles.jpg" alt="A frame from the Yoodles product film" loading="lazy"><video class="card-film" muted loop playsinline preload="none" poster="/bahy-portfolio/assets/img/card-yoodles.jpg"><source src="/bahy-portfolio/assets/video/yoodles-swirl.mp4" type="video/mp4"></video><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Yoodles</h3><span>AI product film · Direction &amp; edit</span></div></button>
-      <button class="project" data-category="video ai" data-project="sanosan"><div class="project-image film"><img class="card-still" src="/bahy-portfolio/assets/img/card-sanosan.jpg" alt="A frame from the Sanosan product film" loading="lazy"><video class="card-film" muted loop playsinline preload="none" poster="/bahy-portfolio/assets/img/card-sanosan.jpg"><source src="/bahy-portfolio/assets/video/sanosan-commercial.mp4" type="video/mp4"></video><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Sanosan</h3><span>AI commercial · Still to motion</span></div></button>
+      <button class="project" data-category="video ai" data-project="yoodles"><div class="project-image film"><video class="card-film" controls playsinline preload="metadata" poster="/bahy-portfolio/assets/img/card-yoodles.jpg"><source src="/bahy-portfolio/assets/video/yoodles.mp4" type="video/mp4"></video><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Yoodles</h3><span>AI product film · Direction &amp; edit</span></div></button>
+      <button class="project" data-category="video ai" data-project="sanosan"><div class="project-image film"><video class="card-film" controls playsinline preload="metadata" poster="/bahy-portfolio/assets/img/card-sanosan.jpg"><source src="/bahy-portfolio/assets/video/sanosan-commercial.mp4" type="video/mp4"></video><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Sanosan</h3><span>AI commercial · Still to motion</span></div></button>
       <button class="project" data-category="identity print" data-project="fashion"><div class="project-image"><img src="/bahy-portfolio/assets/img/w5.webp" alt="Fashion Awards identity — poster and trophy" loading="lazy"><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Fashion Awards</h3><span>Event identity · Poster · Print</span></div></button>
       <button class="project" data-category="identity print" data-project="lash"><div class="project-image"><img src="/bahy-portfolio/assets/img/w4.webp" alt="Lash studio packaging — six product lines" loading="lazy"><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Lash Studio</h3><span>Packaging system · Six lines</span></div></button>
       <button class="project" data-category="print" data-project="magazine"><div class="project-image typographic"><div class="type-card"><span class="tc-eyebrow">MAGAZINE ADS</span><p class="tc-line">One image,<br>one line,<br>and <i>air.</i></p><span class="tc-foot">FULL-PAGE PRINT · ART DIRECTION</span></div><span class="project-arrow">↗</span></div><div class="project-meta"><h3>Magazine Ads</h3><span>Art direction · Full pages</span></div></button>
@@ -133,15 +134,8 @@ function openDialog(dialog) { dialog.showModal(); dialog.focus(); document.body.
 const canHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
 document.querySelectorAll('.project-image.film').forEach(box => {
   const card = box.closest('.project'); const film = box.querySelector('.card-film');
-  if (canHover) {
-    card.addEventListener('mouseenter', () => { box.classList.add('is-playing'); const p = film.play(); if (p && p.catch) p.catch(() => {}); });
-    card.addEventListener('mouseleave', () => { box.classList.remove('is-playing'); film.pause(); });
-  } else {
-    box.querySelector('.project-arrow').addEventListener('click', event => { event.stopPropagation(); card.click(); });
-    card.addEventListener('click', event => {
-      if (!box.classList.contains('is-playing')) { event.stopImmediatePropagation(); event.preventDefault(); box.classList.add('is-playing'); const p = film.play(); if (p && p.catch) p.catch(() => {}); }
-    }, true);
-  }
+  ['click','pointerdown','keydown'].forEach(type => film.addEventListener(type, event => event.stopPropagation()));
+  box.querySelector('.project-arrow').addEventListener('click', event => { event.stopPropagation(); card.click(); });
 });
 document.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
   const project = projects[button.dataset.project];

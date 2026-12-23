@@ -19,7 +19,9 @@ jobs:
         run: |
           mkdir -p site
           unzip -q bahy-portfolio-site.zip -d site
-          if [ -f assets/style.css ]; then cp assets/style.css site/assets/style.css; fi
+          # any file committed to the repo wins over the copy inside the zip,
+          # so a one-file fix does not need a new 5 MB archive
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'bahy-portfolio-site.zip' ./ site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
